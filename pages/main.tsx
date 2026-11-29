@@ -1,29 +1,39 @@
 // Static entry for GitHub Pages: same site as src/routes/index.tsx, without the server.
-import { createRoot } from "react-dom/client";
-import TransitionBridge from "@/components/TransitionBridge";
 import "@/styles.css";
 
 const BASE = import.meta.env.BASE_URL;
+const scriptPromises = new Map<string, Promise<void>>();
 
 function loadScript(src: string, type?: "module") {
-  return new Promise<void>((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = BASE + src;
-    if (type) s.type = type;
-    s.onload = () => resolve();
-    s.onerror = () => reject(new Error(`Failed to load ${src}`));
-    document.body.appendChild(s);
+  const url = BASE + src;
+  const cached = scriptPromises.get(url);
+  if (cached) return cached;
+
+  const promise = new Promise<void>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = url;
+    if (type) script.type = type;
+    script.onload = () => resolve();
+    script.onerror = () => {
+      scriptPromises.delete(url);
+      reject(new Error(`Failed to load ${url}`));
+    };
+    document.body.appendChild(script);
   });
+  scriptPromises.set(url, promise);
+  return promise;
 }
 
-(async () => {
-  await loadScript("onplas-rp/rule-text-override.js?v=7");
-  await loadScript("onplas-rp/transitions.js?v=16");
-  createRoot(document.getElementById("onplas-transition-root")!).render(
-    <TransitionBridge
-      onReady={() => {
-        void loadScript("onplas-rp/assets/index-D0-XXavR.js", "module");
-      }}
-    />,
-  );
-})();
+void (async () => {
+  await loadScript("onplas-rp/rule-text-override.js?v=8");
+  await loadScript("onplas-rp/transitions.js?v=17");
+  await loadScript("onplas-rp/transition-bridge.js?v=6");
+  await loadScript("onplas-rp/assets/index-D0-XXavR.js", "module");
+  await Promise.all([
+    loadScript("onplas-rp/enhance.js?v=6"),
+    loadScript("onplas-rp/usability.js?v=6"),
+    loadScript("onplas-rp/icons.js?v=6"),
+  ]);
+})().catch((error: unknown) => {
+  console.error("Failed to initialize the Onplas site", error);
+});

@@ -9,6 +9,6 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- The Onplas site is a prebuilt bundle served from `public/onplas-rp/` (no original source was available); `src/routes/index.tsx` mounts it into `#root` and loads its helper scripts, and `TransitionBridge` renders the section/map transition overlays. Edit content by changing those files, not by rebuilding the bundle.
+- The Onplas site is a prebuilt bundle served from `public/onplas-rp/` (no original source was available); `src/routes/index.tsx` mounts it into `#root` and loads its helper scripts, including the standalone `transition-bridge.js` for section/map overlays. Edit content by changing those files, not by rebuilding the bundle.
 - Append new lore or mechanics text from `public/onplas-rp/rule-text-override.js` as DOM blocks guarded by a `data-*` marker so re-runs stay idempotent; section hero headings are animated letter by letter, so match their text with whitespace removed.
 

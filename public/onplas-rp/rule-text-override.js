@@ -11,7 +11,7 @@
   const metagameRuleText =
     'Персонаж не узнаёт, что перед ним вампир или оборотень, только потому, что игрок так решил. Для этого нужны игровые основания.';
   const aiPostRuleTitle = 'ИИ в РП';
-  const aiPostRuleText = 'Запрещено использовать в РП посты, сгенерированные ИИ.';
+  const aiPostRuleText = 'Запрещено использовать в РП посты и анкеты, сгенерированные ИИ.';
   const werewolfLoreHeading = 'Железа превращения';
   const werewolfLoreParagraphs = [
     'У оборотней имеется особая синяя железистая структура, расположенная у основания черепа — ближе к затылку. Она отвечает за процесс превращения из человеческой формы в звериную и обратно, то есть помогает телу и разуму совмещать помесь человеческих и животных клеток.',
@@ -178,69 +178,110 @@
     }
   };
 
-  const ensureMetagameRule = () => {
+  const buildAccordionCard = (dataAttr, icon, titleText, textLines) => {
+    const card = document.createElement('article');
+    card.dataset[dataAttr] = 'true';
+    card.className =
+      'relative mt-4 overflow-hidden border border-[#b3122a]/25 bg-gradient-to-b from-[#120d16]/80 to-[#0a0810]/80 backdrop-blur-sm';
+
+    const header = document.createElement('button');
+    header.type = 'button';
+    header.setAttribute('aria-expanded', 'false');
+    header.className =
+      'group flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-8 sm:py-6';
+
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'flex items-center gap-4';
+
+    const iconEl = document.createElement('span');
+    iconEl.setAttribute('aria-hidden', 'true');
+    iconEl.className =
+      'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#b3122a]/50 text-base text-[#ff8e8e]/90 transition-all duration-300 group-hover:scale-110';
+    iconEl.style.background = 'radial-gradient(circle at 35% 35%, rgba(194,58,74,0.2), transparent 75%)';
+    iconEl.textContent = icon;
+
+    const title = document.createElement('h3');
+    title.className =
+      'font-heading text-lg tracking-wide text-[#f4ece0] transition-colors duration-300 group-hover:text-[#ff8e8e] sm:text-xl';
+    title.textContent = titleText;
+
+    titleWrap.append(iconEl, title);
+
+    const toggle = document.createElement('span');
+    toggle.setAttribute('aria-hidden', 'true');
+    toggle.className =
+      'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#b3122a]/40 text-xl leading-none text-[#ff8e8e] transition-transform duration-300';
+    toggle.textContent = '+';
+
+    header.append(titleWrap, toggle);
+
+    const body = document.createElement('div');
+    body.hidden = true;
+    const bodyInner = document.createElement('div');
+    bodyInner.className = 'px-5 pb-6 pl-[4.25rem] sm:px-8 sm:pb-8 sm:pl-24';
+    const bodyList = document.createElement('div');
+    bodyList.className = 'flex flex-col gap-3 border-l border-[#b3122a]/25 pl-5';
+    for (const line of textLines) {
+      const p = document.createElement('p');
+      p.className = 'font-body text-base leading-relaxed text-[#e6dcd2]/90 sm:text-lg';
+      p.textContent = line;
+      bodyList.appendChild(p);
+    }
+    bodyInner.appendChild(bodyList);
+    body.appendChild(bodyInner);
+
+    header.addEventListener('click', () => {
+      const open = body.hidden;
+      body.hidden = !open;
+      toggle.textContent = open ? '×' : '+';
+      toggle.style.transform = open ? 'rotate(45deg)' : '';
+      header.setAttribute('aria-expanded', String(open));
+    });
+
+    card.append(header, body);
+    return card;
+  };
+
+  // Секция правил по тексту её заголовка («В РП», «Во флуде»).
+  const findRuleSection = (headingText) => {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let headingNode = walker.nextNode();
 
-    while (headingNode && headingNode.nodeValue?.trim() !== 'В РП') {
+    while (headingNode && headingNode.nodeValue?.trim() !== headingText) {
       headingNode = walker.nextNode();
     }
-    if (!headingNode) return;
+    if (!headingNode) return null;
 
     let section = headingNode.parentElement;
     while (section && !section.classList?.contains('mb-16')) {
       section = section.parentElement;
     }
     const ruleList = section?.querySelector(':scope > div.flex.flex-col.gap-4');
-    if (!section || !ruleList) return;
+    if (!section || !ruleList) return null;
+    return { section, ruleList };
+  };
 
-    if (!section.querySelector('[data-metagame-rule]')) {
-    const card = document.createElement('article');
-    card.dataset.metagameRule = 'true';
-    card.className =
-      'relative mt-4 overflow-hidden border border-[#b3122a]/25 bg-gradient-to-b from-[#120d16]/80 to-[#0a0810]/80 px-5 py-5 backdrop-blur-sm sm:px-8 sm:py-6';
+  const ensureMetagameRule = () => {
+    const rp = findRuleSection('В РП');
+    if (rp) {
+      const { section, ruleList } = rp;
+      if (!section.querySelector('[data-metagame-rule]')) {
+        const card = buildAccordionCard('metagameRule', '☾', metagameRuleTitle, [metagameRuleText]);
+        section.insertBefore(card, ruleList.nextSibling);
+      }
 
-    const accent = document.createElement('span');
-    accent.setAttribute('aria-hidden', 'true');
-    accent.className =
-      'absolute left-0 top-0 h-full w-[2px] bg-gradient-to-b from-transparent via-[#ff3b54] to-transparent';
-
-    const title = document.createElement('h3');
-    title.className = 'font-heading text-lg tracking-wide text-[#ff8e8e] sm:text-xl';
-    title.textContent = metagameRuleTitle;
-
-    const text = document.createElement('p');
-    text.className =
-      'mt-3 font-body text-base leading-relaxed text-[#e6dcd2]/90 sm:text-lg';
-    text.textContent = metagameRuleText;
-
-    card.append(accent, title, text);
-    section.insertBefore(card, ruleList.nextSibling);
+      if (!section.querySelector('[data-ai-post-rule]')) {
+        const aiCard = buildAccordionCard('aiPostRule', '✦', aiPostRuleTitle, [aiPostRuleText]);
+        const metagameCard = section.querySelector('[data-metagame-rule]');
+        section.insertBefore(aiCard, metagameCard ? metagameCard.nextSibling : ruleList.nextSibling);
+      }
     }
 
-    if (!section.querySelector('[data-ai-post-rule]')) {
-      const aiCard = document.createElement('article');
-      aiCard.dataset.aiPostRule = 'true';
-      aiCard.className =
-        'relative mt-4 overflow-hidden border border-[#b3122a]/25 bg-gradient-to-b from-[#120d16]/80 to-[#0a0810]/80 px-5 py-5 backdrop-blur-sm sm:px-8 sm:py-6';
-
-      const aiAccent = document.createElement('span');
-      aiAccent.setAttribute('aria-hidden', 'true');
-      aiAccent.className =
-        'absolute left-0 top-0 h-full w-[2px] bg-gradient-to-b from-transparent via-[#ff3b54] to-transparent';
-
-      const aiTitle = document.createElement('h3');
-      aiTitle.className = 'font-heading text-lg tracking-wide text-[#ff8e8e] sm:text-xl';
-      aiTitle.textContent = aiPostRuleTitle;
-
-      const aiText = document.createElement('p');
-      aiText.className =
-        'mt-3 font-body text-base leading-relaxed text-[#e6dcd2]/90 sm:text-lg';
-      aiText.textContent = aiPostRuleText;
-
-      aiCard.append(aiAccent, aiTitle, aiText);
-      const metagameCard = section.querySelector('[data-metagame-rule]');
-      section.insertBefore(aiCard, metagameCard ? metagameCard.nextSibling : ruleList.nextSibling);
+    // «Аватарки и символика» стоит в группе «Во флуде», последним пунктом.
+    const flood = findRuleSection('Во флуде');
+    if (flood && !flood.section.querySelector('[data-avatar-rule]')) {
+      const avatarCard = buildAccordionCard('avatarRule', '⚜', avatarRuleTitle, [avatarRuleText]);
+      flood.section.appendChild(avatarCard);
     }
   };
 
