@@ -1,0 +1,531 @@
+/* В Pixelify Sans у заглавной «К» нарисовано ударение (глифы К и Ќ перепутаны).
+   Эта копия шрифта с исправленной таблицей подставляется только для К/Ќ. */
+@font-face { font-family: "PxmFixK"; font-style: normal; font-weight: 400 700; font-display: swap;
+  unicode-range: U+040C, U+041A;
+  src: url(data:font/woff2;base64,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) format("woff2"); }
+
+/* Onplas — пиксельные карты: оформление. */
+
+/* Старая картинка остаётся в коде (по ней сайт узнаёт, какая карта открыта),
+   но не видна; она лишь задаёт высоту блока карты. */
+.pxm-host > img[src*="onpas-map"],
+.pxm-host > img[src*="map-west"] {
+  visibility: hidden;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+@media (min-width: 64rem) {
+  .pxm-host > img[src*="onpas-map"],
+  .pxm-host > img[src*="map-west"] {
+    aspect-ratio: auto;
+    height: calc(100vh - 8rem - 2px);
+    min-height: 540px;
+    max-height: 920px;
+  }
+}
+@media (max-width: 39.99rem) {
+  .pxm-host > img[src*="onpas-map"],
+  .pxm-host > img[src*="map-west"] {
+    aspect-ratio: auto;
+    height: min(68svh, 600px);
+    min-height: 420px;
+  }
+}
+.pxm-host > button[aria-label] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.pxm {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  background: #05040a;
+  outline: none;
+  font-family: "PxmFixK", "Pixelify Sans", "Cormorant Garamond", monospace;
+  color: #f2e9dd;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pxm:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 142, 152, 0.8); }
+.pxm-cv {
+  position: absolute;
+  inset: 0;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+.pxm-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(5, 2, 10, 0.75) 100%),
+    linear-gradient(180deg, rgba(40, 6, 18, 0.25), transparent 30%, transparent 75%, rgba(5, 2, 10, 0.5));
+}
+
+/* общий «пиксельный» вид плашек: ступенчатые углы */
+.pxm-plate, .pxm-tools button, .pxm-mini-wrap, .pxm-char, .pxm-hint, .pxm-card, .pxm-toast {
+  background: rgba(11, 7, 16, 0.88);
+  box-shadow:
+    0 -2px 0 0 #0a060e, 0 2px 0 0 #0a060e, -2px 0 0 0 #0a060e, 2px 0 0 0 #0a060e,
+    inset 0 0 0 2px rgba(255, 90, 110, 0.35);
+}
+
+.pxm-plate {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 12px 9px;
+  pointer-events: none;
+  max-width: calc(100% - 90px);
+}
+.pxm-plate-k {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #ff8e98;
+}
+.pxm-plate-near {
+  font-size: 13px;
+  color: #f6efe2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pxm-tools {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pxm-tools button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  color: #ffd6da;
+  font: 700 20px/1 "PxmFixK", "Pixelify Sans", monospace;
+  cursor: pointer;
+  transition: transform 0.12s steps(2), color 0.2s;
+}
+.pxm-tools button:hover { color: #fff; transform: translateY(-1px); }
+.pxm-tools button:active { transform: translateY(1px); }
+.pxm-tools button:focus-visible { outline: 2px solid #ff8e98; outline-offset: 2px; }
+.pxm-i-me, .pxm-i-full { display: block; width: 14px; height: 14px; position: relative; }
+.pxm-i-me {
+  background:
+    linear-gradient(#ffd6da, #ffd6da) 6px 0 / 2px 14px no-repeat,
+    linear-gradient(#ffd6da, #ffd6da) 0 6px / 14px 2px no-repeat;
+}
+.pxm-i-me::after {
+  content: ""; position: absolute; inset: 3px; box-shadow: inset 0 0 0 2px #ffd6da; background: #0b0710;
+}
+.pxm-i-full {
+  background:
+    linear-gradient(#ffd6da, #ffd6da) 0 0 / 5px 2px no-repeat, linear-gradient(#ffd6da, #ffd6da) 0 0 / 2px 5px no-repeat,
+    linear-gradient(#ffd6da, #ffd6da) 100% 0 / 5px 2px no-repeat, linear-gradient(#ffd6da, #ffd6da) 100% 0 / 2px 5px no-repeat,
+    linear-gradient(#ffd6da, #ffd6da) 0 100% / 5px 2px no-repeat, linear-gradient(#ffd6da, #ffd6da) 0 100% / 2px 5px no-repeat,
+    linear-gradient(#ffd6da, #ffd6da) 100% 100% / 5px 2px no-repeat, linear-gradient(#ffd6da, #ffd6da) 100% 100% / 2px 5px no-repeat;
+}
+.pxm-ping { animation: pxm-ping 1.2s steps(6) 2; }
+@keyframes pxm-ping { 50% { box-shadow: 0 0 0 4px rgba(255, 59, 84, 0.6), inset 0 0 0 2px #ff3b54; color: #fff; } }
+
+.pxm-mini-wrap {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 4px;
+  line-height: 0;
+}
+.pxm-mini { cursor: pointer; image-rendering: auto; }
+
+.pxm-chars {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 8px;
+}
+.pxm-char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 7px 5px;
+  border: 0;
+  color: rgba(242, 233, 221, 0.6);
+  font: 500 10px/1 "PxmFixK", "Pixelify Sans", monospace;
+  cursor: pointer;
+  transition: transform 0.12s steps(2), color 0.2s;
+}
+.pxm-char canvas { width: 28px; height: 40px; image-rendering: pixelated; }
+.pxm-char:hover { color: #fff; transform: translateY(-2px); }
+.pxm-char.on {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(140, 20, 38, 0.75), rgba(55, 10, 20, 0.85));
+  box-shadow:
+    0 -2px 0 0 #0a060e, 0 2px 0 0 #0a060e, -2px 0 0 0 #0a060e, 2px 0 0 0 #0a060e,
+    inset 0 0 0 2px #ff5468, 0 0 18px rgba(255, 59, 84, 0.35);
+}
+.pxm-char:focus-visible { outline: 2px solid #ff8e98; outline-offset: 2px; }
+
+.pxm-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 150px;
+  transform: translate(-50%, 12px);
+  padding: 8px 14px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(246, 239, 226, 0.85);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s, transform 0.5s steps(4);
+}
+.pxm-hint b { color: #ff9ba4; font-weight: 600; }
+.pxm-hint.on { opacity: 1; transform: translate(-50%, 0); }
+
+.pxm-toast {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  padding: 9px 14px;
+  font-size: 13px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s steps(3);
+  white-space: nowrap;
+}
+.pxm-toast.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* карточка места */
+.pxm-card {
+  position: absolute;
+  left: 50%;
+  bottom: 146px;
+  width: min(380px, calc(100% - 28px));
+  display: flex;
+  gap: 12px;
+  padding: 8px;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.3s steps(4);
+}
+.pxm-card.on { opacity: 1; transform: translate(-50%, 0); }
+.pxm-card[hidden] { display: none; }
+.pxm-card-ph {
+  flex: 0 0 150px;
+  height: 96px;
+  line-height: 0;
+  box-shadow: 0 0 0 2px #0a060e, 0 0 0 4px rgba(255, 90, 110, 0.45);
+  background: #0b0710;
+}
+.pxm-card-ph canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.pxm-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding-right: 18px;
+}
+.pxm-card-k { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #ff8e98; }
+.pxm-card-t { display: flex; align-items: center; gap: 8px; }
+.pxm-card-t b { font-size: 17px; font-weight: 600; line-height: 1.1; color: #fff; }
+.pxm-card-n {
+  flex: 0 0 auto;
+  min-width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: #c2142c;
+  box-shadow: inset 0 0 0 2px #ffd3d8;
+}
+.pxm-card-n:empty { display: none; }
+.pxm-card-more {
+  align-self: flex-start;
+  border: 0;
+  padding: 6px 10px;
+  font: 600 12px/1 "PxmFixK", "Pixelify Sans", monospace;
+  color: #ffd3d8;
+  background: rgba(140, 20, 38, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(255, 90, 110, 0.6);
+  cursor: pointer;
+}
+.pxm-card-more:hover { color: #fff; background: rgba(170, 24, 46, 0.75); }
+.pxm-card-x {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  border: 0;
+  background: none;
+  color: rgba(255, 214, 218, 0.7);
+  font: 700 18px/1 "PxmFixK", "Pixelify Sans", monospace;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.pxm-card-x:hover { color: #fff; }
+
+/* подсветка панели описания, когда к ней отправили */
+.pxm-flash { animation: pxm-flash 1.4s steps(7); }
+@keyframes pxm-flash {
+  30% { box-shadow: 0 0 0 2px #ff3b54, 0 0 40px rgba(255, 59, 84, 0.45); }
+}
+
+/* джойстик — только на сенсорных экранах */
+.pxm-joy {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  display: none;
+  touch-action: none;
+  background: radial-gradient(circle, rgba(11, 7, 16, 0.35) 0 55%, rgba(11, 7, 16, 0.6) 56% 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 90, 110, 0.4), 0 0 0 2px #0a060e;
+}
+.pxm-joy-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  background: linear-gradient(180deg, rgba(140, 20, 38, 0.85), rgba(55, 10, 20, 0.95));
+  box-shadow: inset 0 0 0 2px #ff5468, 0 0 0 2px #0a060e;
+  transition: transform 0.08s;
+}
+.pxm-joy.on .pxm-joy-knob { transition: none; }
+@media (pointer: coarse) {
+  .pxm-joy { display: block; }
+  .pxm-mini-wrap { display: none; }
+}
+
+/* загрузка */
+.pxm-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #07050c;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: #ff9ba4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.pxm-loading.on { opacity: 1; pointer-events: auto; }
+.pxm-loading-moon {
+  width: 32px;
+  height: 32px;
+  background: #e9e1d6;
+  box-shadow: 0 0 0 4px #07050c, 0 0 0 6px rgba(255, 90, 110, 0.4), 0 0 30px rgba(255, 59, 84, 0.5);
+  clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
+  animation: pxm-moon 1.6s steps(8) infinite;
+}
+@keyframes pxm-moon { 50% { background: #ff5468; } }
+
+/* во весь экран */
+.pxm.pxm-full {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+html.pxm-lock, html.pxm-lock body { overflow: hidden; }
+
+/* телефон */
+@media (max-width: 39.99rem) {
+  .pxm-plate { left: 10px; top: 10px; padding: 7px 10px; }
+  .pxm-plate-near { font-size: 12px; }
+  .pxm-tools { right: 10px; top: 10px; gap: 6px; }
+  .pxm-tools button { width: 40px; height: 40px; }
+  .pxm-chars { right: 10px; bottom: 12px; gap: 6px; }
+  .pxm-char { padding: 5px 5px 4px; }
+  .pxm-char span { display: none; }
+  .pxm-char canvas { width: 21px; height: 30px; }
+  .pxm-hint { white-space: normal; width: calc(100% - 20px); bottom: 132px; font-size: 11px; }
+  .pxm-card { bottom: 132px; width: calc(100% - 20px); gap: 10px; }
+  .pxm-card.on { transform: translate(-50%, 0); }
+  .pxm-card-ph { flex-basis: 112px; height: 78px; }
+  .pxm-card-t b { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pxm *, .pxm { transition: none !important; animation: none !important; }
+}
+
+/* ---------- вид с улицы ---------- */
+.pxm-dive {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 12px;
+  border: 0;
+  color: #fff;
+  font: 600 14px/1 "PxmFixK", "Pixelify Sans", monospace;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(170, 24, 46, 0.95), rgba(80, 10, 24, 0.95));
+  box-shadow:
+    0 -2px 0 0 #0a060e, 0 2px 0 0 #0a060e, -2px 0 0 0 #0a060e, 2px 0 0 0 #0a060e,
+    inset 0 0 0 2px #ff7a8a, 0 0 26px rgba(255, 59, 84, 0.45);
+  animation: pxm-dive-pulse 2.4s steps(6) infinite;
+  white-space: nowrap;
+}
+.pxm-dive:hover { transform: translateX(-50%) translateY(-2px); }
+.pxm-dive:focus-visible { outline: 2px solid #ffd3d8; outline-offset: 3px; }
+@keyframes pxm-dive-pulse { 50% { box-shadow: 0 -2px 0 0 #0a060e, 0 2px 0 0 #0a060e, -2px 0 0 0 #0a060e, 2px 0 0 0 #0a060e, inset 0 0 0 2px #ffd3d8, 0 0 40px rgba(255, 59, 84, 0.7); } }
+.pxm-i-eye {
+  display: block; width: 18px; height: 12px; position: relative;
+  background:
+    linear-gradient(#fff, #fff) 6px 3px / 6px 6px no-repeat,
+    linear-gradient(#0b0710, #0b0710) 8px 5px / 2px 2px no-repeat;
+  box-shadow: inset 0 0 0 2px #fff;
+  clip-path: polygon(0 50%, 25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%);
+}
+.pxm-i-map {
+  display: block; width: 16px; height: 14px;
+  background:
+    linear-gradient(#ffd6da, #ffd6da) 0 0 / 2px 14px no-repeat, linear-gradient(#ffd6da, #ffd6da) 7px 0 / 2px 14px no-repeat,
+    linear-gradient(#ffd6da, #ffd6da) 14px 0 / 2px 14px no-repeat, linear-gradient(#ffd6da, #ffd6da) 0 0 / 16px 2px no-repeat,
+    linear-gradient(#ffd6da, #ffd6da) 0 12px / 16px 2px no-repeat;
+}
+.pxm-tools .pxm-tool-map { display: none; }
+.pxm.pxm-street .pxm-tools .pxm-tool-map { display: grid; }
+.pxm.pxm-street .pxm-tools [data-a="in"],
+.pxm.pxm-street .pxm-tools [data-a="out"],
+.pxm.pxm-street .pxm-tools [data-a="me"],
+.pxm.pxm-street .pxm-dive,
+.pxm.pxm-diving .pxm-dive { display: none; }
+.pxm.pxm-street .pxm-cv { cursor: grab; }
+.pxm.pxm-street .pxm-vignette {
+  background:
+    radial-gradient(ellipse 80% 75% at 50% 55%, transparent 60%, rgba(5, 2, 10, 0.7) 100%);
+}
+@media (max-width: 39.99rem) {
+  .pxm-dive { bottom: 26px; padding: 9px 12px 9px 10px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .pxm-dive { animation: none; } }
+.pxm-card-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.pxm-card-street {
+  display: flex; align-items: center; gap: 6px;
+  border: 0; padding: 6px 10px;
+  font: 600 12px/1 "PxmFixK", "Pixelify Sans", monospace; color: #fff;
+  background: linear-gradient(180deg, rgba(170, 24, 46, 0.9), rgba(80, 10, 24, 0.9));
+  box-shadow: inset 0 0 0 2px #ff7a8a; cursor: pointer;
+}
+.pxm-card-street .pxm-i-eye { width: 14px; height: 10px; }
+.pxm.pxm-street .pxm-card-street { display: none; }
+
+/* ---------- спокойная отделка (поверх прежних правил) ---------- */
+/* Подписи и плашки — шрифтом сайта (Cormorant Garamond): крупнее и не рябят.
+   Пиксельными остаются только сама карта, рамки и значки. */
+.pxm { font-family: "Cormorant Garamond", "Times New Roman", serif; }
+.pxm-plate { gap: 2px; padding: 8px 14px 9px; }
+.pxm-plate-k { font-size: 11px; font-weight: 600; letter-spacing: 0.3em; }
+.pxm-plate-near { font-size: 16px; font-weight: 600; letter-spacing: 0.01em; }
+.pxm-tools button { font: 600 22px/1 "Cormorant Garamond", serif; }
+.pxm-tools .pxm-tool-help { font-size: 19px; }
+
+/* подсказка: маленькая карточка под плашкой вместо длинной полосы поверх карты */
+.pxm-hint {
+  left: 14px;
+  top: 82px;
+  bottom: auto;
+  transform: translateY(-6px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px 11px;
+  max-width: calc(100% - 90px);
+  white-space: normal;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.2;
+  transition: opacity 0.4s, transform 0.4s;
+}
+.pxm-hint.on { transform: translateY(0); }
+.pxm-hint-r { display: flex; align-items: baseline; gap: 10px; }
+.pxm-hint kbd {
+  flex: 0 0 74px;
+  text-align: right;
+  font: 700 11px/1.3 "Cormorant Garamond", serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff9ba4;
+}
+.pxm-hint em { font-style: normal; color: rgba(246, 239, 226, 0.9); }
+
+/* карточка места */
+.pxm-card-k { font-size: 11px; font-weight: 600; }
+.pxm-card-t b { font-size: 20px; font-weight: 600; }
+.pxm-card-n { font: 700 12px/1 "Cormorant Garamond", serif; }
+.pxm-card-more, .pxm-card-street { font: 600 14px/1 "Cormorant Garamond", serif; padding: 6px 11px 7px; }
+.pxm-toast { font-size: 16px; font-weight: 600; }
+.pxm-loading { font-size: 15px; font-weight: 600; }
+
+/* кнопка «На улицу»: без мигающего свечения */
+.pxm-dive { animation: none; font: 600 16px/1 "Cormorant Garamond", serif; letter-spacing: 0.06em; padding: 10px 18px 11px 14px;
+  box-shadow: 0 -2px 0 0 #0a060e, 0 2px 0 0 #0a060e, -2px 0 0 0 #0a060e, 2px 0 0 0 #0a060e, inset 0 0 0 2px #ff7a8a, 0 0 18px rgba(255, 59, 84, 0.3); }
+.pxm-dive:hover { box-shadow: 0 -2px 0 0 #0a060e, 0 2px 0 0 #0a060e, -2px 0 0 0 #0a060e, 2px 0 0 0 #0a060e, inset 0 0 0 2px #ffd3d8, 0 0 24px rgba(255, 59, 84, 0.45); }
+
+/* вид с улицы: мышь захвачена — курсора нет, в центре прицел */
+.pxm.pxm-street.pxm-locked .pxm-cv { cursor: none; }
+
+@media (max-width: 39.99rem) {
+  .pxm-hint { top: 70px; left: 10px; font-size: 14px; width: auto; max-width: calc(100% - 76px); }
+  .pxm-hint kbd { flex-basis: 62px; }
+  .pxm-plate-near { font-size: 15px; }
+}
+
+/* два режима: «смотреть» (сначала) — без персонажа и его кнопок; «гулять» — как раньше */
+.pxm.pxm-view .pxm-tools [data-a="me"],
+.pxm.pxm-view .pxm-joy,
+.pxm.pxm-view .pxm-plate-near,
+.pxm.pxm-view .pxm-look,
+.pxm.pxm-street .pxm-look { display: none !important; }
+.pxm-look {
+  position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%);
+  padding: 6px 12px 7px; border: 0; cursor: pointer;
+  color: #e9dfe6; font: 600 14px/1 "Cormorant Garamond", serif; letter-spacing: 0.06em;
+  background: rgba(12, 8, 18, 0.82); box-shadow: inset 0 0 0 1px rgba(255, 211, 216, 0.35);
+}
+.pxm-look:hover { color: #fff; box-shadow: inset 0 0 0 1px #ffd3d8; }
+.pxm-look:focus-visible { outline: 2px solid #ffd3d8; outline-offset: 3px; }
+
+/* Обзор всегда целиком; управление масштабом — только в прогулке. */
+.pxm.pxm-view .pxm-tools [data-a="in"],
+.pxm.pxm-view .pxm-tools [data-a="out"],
+.pxm.pxm-view .pxm-mini-wrap { display: none !important; }
+.pxm.pxm-view .pxm-cv { touch-action: pan-y; }

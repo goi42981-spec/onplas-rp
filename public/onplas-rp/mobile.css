@@ -47,3 +47,19 @@ a, button {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
+
+/* Зоны нажатия на телефоне: сами кнопки выглядят как раньше, но палец
+   попадает по невидимому полю не меньше 44 px (меню и «Пропустить»). */
+@media (pointer: coarse), (max-width: 47.99rem) {
+  header button[aria-label="Меню"] { position: relative; }
+  header button[aria-label="Меню"]::after {
+    content: "";
+    position: absolute;
+    inset: -4px -12px;
+  }
+  #root button[class~="absolute"][class~="right-6"][class~="top-6"]::after {
+    content: "";
+    position: absolute;
+    inset: -16px -12px;
+  }
+}

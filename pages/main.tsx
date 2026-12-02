@@ -25,12 +25,17 @@ function loadScript(src: string, type?: "module") {
 }
 
 void (async () => {
-  await loadScript("onplas-rp/rule-text-override.js?v=8");
+  await loadScript("onplas-rp/rule-text-override.js?v=19");
   await loadScript("onplas-rp/transitions.js?v=17");
+  await loadScript("onplas-rp/perf.js?v=19");
   await loadScript("onplas-rp/transition-bridge.js?v=6");
-  await loadScript("onplas-rp/assets/index-D0-XXavR.js", "module");
+  await loadScript("onplas-rp/assets/index-D0-XXavR.js?v=19", "module");
+  await loadScript("onplas-rp/pixel-map-world.js?v=19");
+  await loadScript("onplas-rp/pixel-map-places.js?v=19");
+  await loadScript("onplas-rp/pixel-map-street.js?v=19");
+  await loadScript("onplas-rp/pixel-map.js?v=20");
   await Promise.all([
-    loadScript("onplas-rp/enhance.js?v=6"),
+    loadScript("onplas-rp/enhance.js?v=19"),
     loadScript("onplas-rp/usability.js?v=6"),
     loadScript("onplas-rp/icons.js?v=6"),
   ]);

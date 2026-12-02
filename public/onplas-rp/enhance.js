@@ -5,6 +5,9 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
   const smallScreen = window.matchMedia("(max-width: 47.99rem)").matches;
+  // Регулятор плавности (perf.js): 0 — полный набор, 1 — экономнее, 2 — щадящий режим.
+  const perf = window.OnplasPerf || null;
+  const perfLevel = () => (perf ? perf.level : 0);
 
   const INTRO_SELECTOR = '#root [class~="z-[200]"]';
   const SPOT_SELECTOR =
@@ -102,6 +105,7 @@
     document.addEventListener(
       "pointermove",
       (event) => {
+        if (perfLevel() >= 2) return; // на слабых машинах карточки не перерисовываются вслед за курсором
         const target = event.target instanceof Element ? event.target.closest(SPOT_SELECTOR) : null;
         if (!target) return;
         spotTarget = target;
@@ -158,7 +162,10 @@
   let dpr = 1;
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, smallScreen ? 1.25 : 1.5);
+    // Частицы мягкие, поэтому на экономных уровнях холст можно держать в меньшем разрешении:
+    // на вид то же самое, а пикселей на кадр в 2–4 раза меньше.
+    const cap = [smallScreen ? 1.25 : 1.5, 1, 0.75][perfLevel()];
+    dpr = Math.min(window.devicePixelRatio || 1, cap);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.round(width * dpr);
@@ -167,6 +174,7 @@
   }
   resize();
   window.addEventListener("resize", resize, { passive: true });
+  if (perf) perf.on(resize);
 
   /* --- парящие пылинки с глубиной --- */
   const moteCount = smallScreen ? 16 : Math.round(Math.min(46, Math.max(24, (width * height) / 34000)));
@@ -207,6 +215,7 @@
   let lastMoveX = 0;
   let lastMoveY = 0;
   let lastMoveTime = 0;
+  let lastPointerAt = 0;
 
   function addSpark(x, y, velocityX, velocityY, life, size) {
     if (sparks.length > 90) return;
@@ -221,6 +230,7 @@
       pointer.nx = event.clientX / Math.max(1, width);
       pointer.ny = event.clientY / Math.max(1, height);
       pointer.active = true;
+      lastPointerAt = performance.now();
       if (coarsePointer) return;
 
       const now = performance.now();
@@ -335,6 +345,14 @@
 
   function tick(now) {
     frame = window.requestAnimationFrame(tick);
+    // Пока по экрану только медленно плывут пылинки, хватает 30 кадров в секунду —
+    // глаз разницы не видит. Искры, звёзды, заставка и движение курсора рисуются
+    // на полной частоте (но не чаще ~60 к/с даже на экранах 120–144 Гц).
+    const lively =
+      introPresent || introAmount > 0.01 || meteors.length > 0 || sparks.length > 0 || ripples.length > 0 ||
+      now - lastPointerAt < 900;
+    const interval = lively && perfLevel() < 2 ? 15 : 31;
+    if (now - previous < interval - 3) return;
     const delta = Math.min(0.05, (now - previous) / 1000);
     previous = now;
     const time = now / 1000;

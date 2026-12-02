@@ -11,6 +11,13 @@
   const metagameRuleText =
     'Персонаж не узнаёт, что перед ним вампир или оборотень, только потому, что игрок так решил. Для этого нужны игровые основания.';
   const aiPostRuleTitle = 'ИИ в РП';
+  const avatarRuleText =
+    'Запрещены аватарки, юзы и символика с пропагандой СССР или фашизма, как и с любой другой военной тематикой. ' +
+    'Под запретом именно пропаганда: изображения и лозунги, восхваляющие эти режимы или войну. ' +
+    'Отыгрыш персонажей и шутки сами по себе разрешены: если юмор или сюжет не унижают реального человека, его народ ' +
+    'или группу людей, претензий не будет. А унижение живых людей и реальная пропаганда остаются нарушением, ' +
+    'даже если их подать как шутку. Итоговое решение остаётся за администрацией, но в спорных ситуациях ' +
+    'приоритет имеет мнение того, кто подвергся оскорблению.';
   const aiPostRuleText = 'Запрещено использовать в РП посты и анкеты, сгенерированные ИИ.';
   const werewolfLoreHeading = 'Железа превращения';
   const werewolfLoreParagraphs = [
@@ -277,11 +284,15 @@
       }
     }
 
-    // «Аватарки и символика» стоит в группе «Во флуде», последним пунктом.
-    const flood = findRuleSection('Во флуде');
-    if (flood && !flood.section.querySelector('[data-avatar-rule]')) {
-      const avatarCard = buildAccordionCard('avatarRule', '⚜', avatarRuleTitle, [avatarRuleText]);
-      flood.section.appendChild(avatarCard);
+    // Текст «Аватарки и символика» дописывается в пункт «Темы и разговоры».
+    for (const p of document.querySelectorAll('p')) {
+      if (!p.textContent?.includes('Ограничений для тем в разговорах')) continue;
+      if (p.parentElement?.querySelector('[data-avatar-rule]')) continue;
+      const extra = document.createElement('p');
+      extra.dataset.avatarRule = 'true';
+      extra.className = p.className;
+      extra.textContent = avatarRuleText;
+      p.after(extra);
     }
   };
 

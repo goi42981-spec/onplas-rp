@@ -1,0 +1,124 @@
+/* Onplas — слой скорости. Подключается последним и ничего не убирает:
+   те же эффекты получают более дешёвую для браузера реализацию.
+   Уровни ox-q0 / ox-q1 / ox-q2 выставляет perf.js (см. комментарий в нём). */
+
+/* =====================================================================
+   1. Для всех устройств: то же самое на вид, но без лишней работы
+   ===================================================================== */
+
+/* Свечение заголовков. Раньше пульсировал filter: drop-shadow, и браузер
+   заново размывал весь заголовок на каждом кадре (внутри ещё бежит блик по
+   буквам). Теперь под текстом лежит один раз размытая копия, и меняется
+   только её прозрачность — это делает видеокарта. */
+main section h1[class~="font-display"] {
+  position: relative;
+  isolation: isolate;
+  filter: none !important;
+  animation: none;
+}
+main section h1[class~="font-display"][data-ox-glow]::before {
+  content: attr(data-ox-glow);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #ff4c5c;
+  -webkit-text-fill-color: #ff4c5c;
+  filter: blur(17px);
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+  will-change: opacity;
+  animation: ox-title-glow-soft 6s ease-in-out infinite;
+}
+@keyframes ox-title-glow-soft {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.9; }
+}
+
+/* Дыхание луны на главной: без режима наложения «screen» слой двигает и
+   гасит видеокарта, а на тёмном фоне разницы не видно. */
+main section[class~="min-h-screen"]::before {
+  mix-blend-mode: normal;
+  will-change: opacity, scale;
+}
+
+/* После появления у букв и абзацев остаётся filter: blur(0px). На вид это
+   ничего не меняет, но заставляет браузер держать для каждого отдельный слой
+   с фильтром. Убираем пустой фильтр, само появление с размытием остаётся. */
+#root [style*="blur(0px)"] {
+  filter: none !important;
+}
+
+/* Карточки с текстом: размытие фона на 2–4 px под почти непрозрачной
+   подложкой не видно, а пересчитывалось на каждом кадре из-за мерцающих
+   под ними звёзд. Вместо него — чуть плотнее подложка. */
+main [class~="backdrop-blur-sm"],
+main [class~="backdrop-blur-[2px]"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+main [class~="backdrop-blur-sm"][class*="from-[#120d16]"] {
+  --tw-gradient-from: rgba(18, 13, 22, 0.86);
+  --tw-gradient-to: rgba(10, 8, 16, 0.86);
+}
+
+/* Слои, которые двигаются всё время, сразу отдаём видеокарте. */
+#ox-grain { will-change: translate; }
+.fog-layer { backface-visibility: hidden; }
+
+/* =====================================================================
+   2. Уровень 1 и выше: телефоны, ноутбуки, 4 ядра и меньше
+   ===================================================================== */
+
+/* Зерно остаётся, но не перескакивает каждые 0,1 с. */
+html.ox-lite #ox-grain { animation: none; }
+
+/* Текст появляется с проявлением и сдвигом, без размытия. */
+html.ox-lite.ox-on main p[class~="font-body"]:not([data-ox-seen]) { filter: none; }
+html.ox-lite #root [style*="blur("] { filter: none !important; }
+
+/* Шапка: размытие поменьше, подложка поплотнее. */
+html.ox-q1 header > div[class~="backdrop-blur-xl"] {
+  -webkit-backdrop-filter: blur(9px) !important;
+  backdrop-filter: blur(9px) !important;
+  background-color: rgba(7, 6, 10, 0.82) !important;
+}
+
+/* =====================================================================
+   3. Уровень 2: старые ПК и слабые телефоны
+   ===================================================================== */
+
+/* Никаких размытий фона — только плотные подложки. */
+html.ox-q2 header > div[class~="backdrop-blur-xl"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: rgba(7, 6, 10, 0.94) !important;
+}
+html.ox-q2 [data-onplas-map-choices] button,
+html.ox-q2 #ox-top {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Звёзды все на месте, мерцает каждая третья. Искры летят через одну. */
+html.ox-q2 .star:nth-child(3n + 1),
+html.ox-q2 .star:nth-child(3n + 2) { animation: none; }
+html.ox-q2 .ember { filter: none; will-change: auto; }
+html.ox-q2 .ember:nth-child(2n) { display: none; }
+html.ox-q2 .fog-layer { animation-play-state: paused; }
+
+/* Свечения остаются, но не пульсируют (пульсация тени перерисовывает элемент каждый кадр). */
+html.ox-q2 main section h1[class~="font-display"][data-ox-glow]::before { animation: none; opacity: 0.66; }
+html.ox-q2 main section[class~="min-h-screen"]::before { animation: none; opacity: 0.85; }
+html.ox-q2 span[class~="rotate-45"][class*="bg-[#ff3b54]"],
+html.ox-q2 .btn-elegant[class*="bg-[#b3122a]"]:not(:hover),
+html.ox-q2 main button[class~="group"][class~="font-heading"][class*="border-[#ff3b54]/70"],
+html.ox-q2 main span[class~="absolute"][class~="h-9"][class~="rounded-full"],
+html.ox-q2 div[class~="z-[40]"] svg { animation: none; }
+html.ox-q2 main button[class~="group"][class~="font-heading"][class*="border-[#ff3b54]/70"] {
+  box-shadow: 0 0 22px rgba(255, 59, 84, 0.26), inset 0 0 16px rgba(255, 59, 84, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main section h1[class~="font-display"][data-ox-glow]::before { animation: none; opacity: 0.6; }
+}
