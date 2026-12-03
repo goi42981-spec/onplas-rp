@@ -19,7 +19,8 @@
     "Городской парк": "location-park.webp", "Клиника": "location-clinic.webp",
     "Ведьмина лавка": "location-witch-shop-updated.webp", "Лес": "location-forest.webp",
     "Водопад": "location-waterfall.webp", "Мотель": "location-motel.webp",
-    "Дома в лесу": "location-forest-houses.webp", "Казино": "location-west-casino.webp",
+    "Дома в лесу": "location-forest-houses.webp", "Радиоузел": "location-radio-uzel.webp",
+    "Заброшенный санаторий": "location-sanatoriy.webp", "Казино": "location-west-casino.webp",
     "Церковь": "location-west-church.webp", "Банкетный зал": "location-west-banquet.webp",
     "Кинотеатр": "location-west-cinema.webp", "Библиотека": "location-west-library.webp",
     "Клуб для взрослых": "location-west-club.webp",
@@ -144,6 +145,19 @@
     };
     start = fixCell(start); goal = fixCell(goal);
     const N = gw * gh;
+    // Тонкие стены (перила моста) могут пройти между центрами клеток: шаг
+    // засчитывается, только если по прямой между центрами персонаж проходит.
+    const edges = world.walkEdges || (world.walkEdges = new Uint8Array(N * 9));
+    const stepClear = (cx, cy, dx, dy) => {
+      const k = (cy * gw + cx) * 9 + (dy + 1) * 3 + (dx + 1);
+      if (edges[k]) return edges[k] === 1;
+      const ax = cx * CELL + CELL / 2, ay = cy * CELL + CELL / 2, bx = ax + dx * CELL, by = ay + dy * CELL;
+      const n = Math.ceil(Math.hypot(bx - ax, by - ay) * 2);
+      let ok = true;
+      for (let s = 1; s < n && ok; s++) ok = footOk(world, ax + ((bx - ax) * s) / n, ay + ((by - ay) * s) / n);
+      edges[k] = ok ? 1 : 2;
+      return ok;
+    };
     const g = new Float32Array(N).fill(Infinity);
     const came = new Int32Array(N).fill(-1);
     const closed = new Uint8Array(N);
@@ -198,6 +212,7 @@
           const ni = ny * gw + nx;
           if (!okCell(ni) || closed[ni]) continue;
           if (dx && dy && (!okCell(cy * gw + nx) || !okCell(ny * gw + cx))) continue;
+          if (!stepClear(cx, cy, dx, dy)) continue;
           const step = (dx && dy ? 1.414 : 1) * (cost[ni] + cost[cur]) * 0.5;
           const ng = g[cur] + step;
           if (ng < g[ni]) { g[ni] = ng; came[ni] = cur; push(ni, ng + h(ni)); }

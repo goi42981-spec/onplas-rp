@@ -809,6 +809,13 @@
     if (v > h - 0.32) return setA(wc, 1.3);
     if (v > h - 0.52) return setA(wc, 0.6);
     if (v < 0.42) return setA(wc, 0.64);
+    // заброшенный санаторий: дверь внизу заколочена досками, света за ней нет
+    if (k === "sanatorium" && isFront && Math.abs(du) < 1.55 && v < 2.95) {
+      if (Math.abs(du) > 1.25 || v > 2.65) return set(46, 30, 24);
+      const plank = (v > 0.55 && v < 0.95) || (v > 1.55 && v < 1.95) || Math.abs(du - (v - 1.4) * 0.55) < 0.17;
+      if (plank) return set(98 + (hash(Math.floor(u * 3), 3, m.seed) * 18 | 0), 74, 46);
+      return set(14, 11, 12);
+    }
     // дверь
     const dh = k === "church" ? 4.2 : 2.7, dw = k === "manor" || k === "portico" ? 2.4 : 1.3;
     if (isFront && Math.abs(du) < dw + 0.25 && v < dh + 0.25) {
@@ -957,6 +964,23 @@
           if (hash(col4, 0, m.seed) < m.lit) { EMIT = 1; return set(255, 180, 100); } return set(20, 18, 24);
         }
         return setA(wc, (Math.floor(v * 2) & 1) ? 1 : 0.86); // брёвна
+      }
+      case "sanatorium": {
+        // облезлая штукатурка: пятна потемнее по всей стене
+        const stain = vnoise(u * 0.7, v * 0.9, 41);
+        const n4 = Math.floor((len - 1) / 4), off4 = (len - n4 * 4) / 2;
+        const ci4 = Math.floor((u - s0 - off4) / 4), wu4 = u - s0 - off4 - ci4 * 4;
+        const rv4 = v - 0.42, ri4 = Math.floor(rv4 / 3.6), wv4 = rv4 - ri4 * 3.6;
+        const inWin = ci4 >= 0 && ci4 < n4 && wu4 > 1.15 && wu4 < 2.85 && wv4 > 1 && wv4 < 2.9 && v + (2.9 - wv4) < h - 0.8;
+        if (inWin) {
+          const r = hash(ci4 + s0, ri4, m.seed);
+          // часть окон забита досками, в остальных выбито стекло
+          if (r < 0.3) return ((wv4 * 2.2) % 1 < 0.55) ? set(92, 70, 44) : set(16, 12, 12);
+          if (r < 0.75 && (wu4 - 1.15) + (wv4 - 1) * 0.8 > 1.2 && (wu4 - 1.15) * 0.6 + (2.9 - wv4) > 1.1) return set(6, 6, 9);
+          break;
+        }
+        if (stain > 0.62) return setA(wc, 0.72);
+        break;
       }
       case "witch": {
         if (fu > 1 && fu < 3 && v > 1 && v < 3.2) { if (fu < 1.12 || fu > 2.88 || v < 1.12) return set(30, 20, 36); EMIT = 1; return setA([200, 125, 255], 0.8); }

@@ -74,6 +74,8 @@
     "Водопад": "location-waterfall.webp",
     "Мотель": "location-motel.webp",
     "Дома в лесу": "location-forest-houses.webp",
+    "Радиоузел": "location-radio-uzel.webp",
+    "Заброшенный санаторий": "location-sanatoriy.webp",
     "Казино": "location-west-casino.webp",
     "Церковь": "location-west-church.webp",
     "Банкетный зал": "location-west-banquet.webp",
