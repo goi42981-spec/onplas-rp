@@ -1322,7 +1322,7 @@
     const good = (x, y) => footOk(G.world, x, y) && clearance(G.world, x, y) >= 2.7;
     if (m) {
       const n = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] }[m.front.side];
-      const far = Math.min(40, 12 + m.h * 1.8);
+      const far = m.b.viewDist || Math.min(40, 12 + m.h * 1.8);
       let fallback = null;
       for (let k = far; k >= 6; k -= 2) {
         const x = loc.x + n[0] * k, y = loc.y + n[1] * k;

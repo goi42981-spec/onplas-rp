@@ -324,6 +324,17 @@
       PW.drawText(g, "МОТЕЛЬ", 2, 2, "#ff6a7c");
       g.globalAlpha = 1;
     }),
+    // радиоузел: решётчатая мачта с красным огнём и тарелка — как на карте сверху
+    radiomast: () => sprite("radiomast", 7, 40, (F) => {
+      F(1, 3, 1, 37, "#8a8698"); F(5, 3, 1, 37, "#8a8698");
+      for (let y = 5; y < 40; y += 4) { F(2, y, 3, 1, "#6a6678"); F(3, y + 1, 1, 1, "#6a6678"); F(2, y + 2, 1, 1, "#6a6678"); F(4, y + 2, 1, 1, "#6a6678"); }
+      F(0, 2, 7, 1, "#6a6674");
+      F(2, 0, 3, 2, "#ff3b3b", 1);
+    }),
+    radiodish: () => sprite("radiodish", 9, 24, (F) => {
+      F(1, 1, 7, 6, "#a09dab"); F(0, 2, 1, 4, "#a09dab"); F(2, 2, 5, 4, "#6e6b78"); F(4, 3, 1, 2, "#c4c1cc");
+      F(4, 7, 1, 17, "#6a6678"); F(2, 23, 5, 1, "#46424f");
+    }),
     pin: () => sprite("pin", 11, 13, (F) => {
       const P = ["...#####...", "..#ooooo#..", ".#ooooooo#.", "#ooooooooo#", "#ooooooooo#", "#ooooooooo#", "#ooooooooo#", "#ooooooooo#", ".#ooooooo#.", "..#ooooo#..", "...##o##...", "....#o#....", ".....#....."];
       P.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== ".") F(x, y, 1, 1, ch === "#" ? "#ffd3d8" : "#c2142c", 1); }));
@@ -371,6 +382,11 @@
     for (const t of world.trees) {
       const kind = t.kind || "oak";
       list.push({ x: t.x, y: t.y, s: treeSprite(kind, Math.floor(hash(t.x, t.y, 1) * 3)), h: kind === "pine" ? 11 + (t.r || 5) * 0.6 : 8 + (t.r || 5) * 0.5, z: 0, tree: true });
+    }
+    for (const m of B) if (m && m.kind === "radio") {
+      const b = m.b, z = m.h + m.roofH;
+      list.push({ x: b.x + 6, y: b.y + 3, s: SPR.radiomast(), h: 10, z, beacon: true });
+      list.push({ x: b.x + b.w - 7, y: b.y + 4, s: SPR.radiodish(), h: 7, z });
     }
     for (const l of world.lamps) if (!blocksSign(B, l.x + 0.5, l.y + 0.5)) list.push({ x: l.x, y: l.y, s: l.broken ? SPR.lampOff() : SPR.lamp(), h: SPR_H.lamp, z: 0, lamp: !l.broken, flick: l.broken });
     for (const p of world.props) {
@@ -800,6 +816,7 @@
         if (v > top - 0.4) return set(178, 168, 152);
         return set(134, 126, 113);
       }
+      if (k === "radio") return setA(m.roof, v > top - 0.18 ? 1.5 : 1.15); // серая плоская крыша, бетонный парапет
       if (m.style === "flat") return setA(wc, v > top - 0.18 ? 0.9 : 0.58); // парапет
       // щипец: стена до конька, по краю — тёмная доска крыши
       if (v > top - 0.32) return setA(m.roof, 0.7);
@@ -964,6 +981,19 @@
           if (hash(col4, 0, m.seed) < m.lit) { EMIT = 1; return set(255, 180, 100); } return set(20, 18, 24);
         }
         return setA(wc, (Math.floor(v * 2) & 1) ? 1 : 0.86); // брёвна
+      }
+      case "radio": {
+        // одноэтажный кирпичный корпус: ровный ряд тёплых окон, как полоса окон на карте сверху
+        const n5 = Math.floor((len - 1) / 3), off5 = (len - n5 * 3) / 2;
+        const ci5 = Math.floor((u - s0 - off5) / 3), wu5 = u - s0 - off5 - ci5 * 3;
+        if (isFront && Math.abs(du) < 2) return setA(wc, 1);
+        if (ci5 >= 0 && ci5 < n5 && wu5 > 0.7 && wu5 < 2.3 && v > 2.4 && v < 4.3) {
+          if (wu5 < 0.85 || wu5 > 2.15 || v < 2.55 || v > 4.15) return set(46, 30, 24);
+          if (hash(ci5 + s0, 3, m.seed) < 0.8) { EMIT = 1; return set(255, 196, 110); }
+          return set(20, 18, 26);
+        }
+        if (v < 0.42) return setA(wc, 0.64);
+        return setA(wc, (Math.floor(v * 3) & 1) ? 1 : 0.9);
       }
       case "sanatorium": {
         // облезлая штукатурка: пятна потемнее по всей стене
@@ -1506,6 +1536,7 @@
           }
           if (Math.abs(x - sx) < 1 && occ > top + hp * 0.3) centerVisible = true;
         }
+        if (s.beacon && centerVisible) glows.push({ x: sx, y: top + hp * 0.02, r: Math.max(2, 1.6 * scale), c: [255, 40, 40], a: (1 - f) * (0.55 + 0.25 * Math.sin(t * 3)) });
         if ((s.lamp || s.glow || s.police || s.head) && centerVisible) {
           let gc = s.glow || [255, 210, 140];
           if (s.police) gc = Math.floor(t * 2) % 2 ? [255, 40, 60] : [60, 110, 255];
